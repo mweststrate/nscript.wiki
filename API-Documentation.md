@@ -23,9 +23,19 @@ var gitLog = shell.alias("git","log").get;
 gitLog(); //returns the current git log
 ```
 
-## command.spawn(args)
+## command.args(arguments)
 
-Starts the current command with the specified args. Returns a `process` object which can be used to work direct the output streams or inspect the exit code.
+Passes additionals arguments to the current command. Returns a clone of the original command. Example:
+
+```javascript
+var echo = shell.alias('echo','hello');
+echo.args("world").run(); // hello world
+echo.args("universe").run(); // hello universe
+```
+
+## command.spawn()
+
+Starts the current command. Returns a new `Process` object which can be used to manipulate the output streams and inspect the exit code.
 
 ## command.run(args)
 
@@ -255,7 +265,7 @@ The environment variables passed by the OS to this scripts. For example `shell.e
 
 Shell.colors can be used to print colored output. For example: `console.log(shell.colors.red("Print this in red"))`. For more details, check the documentation of the [colors](https://www.npmjs.com/package/colors) packages.
 
-## shell.nscript(nscriptFunction)
+## shell.nscript(nscriptFunction [, callback])
 
 Runs a nscript function. This is convenient if you want to create local aliases. It is also necessary if you want to run nscript commands from asynchronous callbacks, for example:
 
@@ -269,6 +279,8 @@ module.exports = function(shell, echo) {
     }, 200);
 }
 ```
+
+The `nscript` method optionally receive a node-style callback that will be invoked with either the return value of the nscript function, or any error that occured during execution.
 
 ## shell.future()
 
